@@ -10,7 +10,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["scripts/**", ".github/workflows/data.yml"]
+    paths: ["scripts/**", "web/**", ".github/workflows/data.yml"]
 
 permissions:
   contents: read
@@ -46,6 +46,11 @@ jobs:
         id: snapshot
         # Scheduled runs skip the work if this extract is already published; pushes and manual runs always build.
         run: python3 scripts/build_snapshot.py --out site ${{ github.event_name == 'schedule' && '--skip-if-current' || '' }}
+      - name: Add the website (…/cortado/app/)
+        if: steps.snapshot.outputs.skip != 'true'
+        run: |
+          mkdir -p site/app
+          cp -r web/index.html web/style.css web/sw.js web/manifest.webmanifest web/js web/icons web/vendor site/app/
       - uses: actions/upload-pages-artifact@v5
         if: steps.snapshot.outputs.skip != 'true'
         with:

@@ -1,0 +1,7 @@
+{
+  "name": "babylatte-web",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test/" },
+  "description": "Web version of babylatte. No build step and no dependencies: serve this folder as is."
+}

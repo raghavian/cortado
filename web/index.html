@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>babylatte – pram- and baby-friendly cafés</title>
+  <meta name="description" content="Find pram- and baby-friendly cafés: changing tables, step-free access, highchairs and more. Works offline. Data from OpenStreetMap.">
+  <meta name="theme-color" content="#5B3A29">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <form id="search" class="search" role="search">
+      <input id="q" type="search" placeholder="Search a café, city or area" autocomplete="off" enterkeyhint="search" aria-label="Search">
+      <button type="button" id="about-btn" class="icon-btn" aria-label="About and data">ⓘ</button>
+    </form>
+    <div id="chips" class="chips" role="group" aria-label="Filters"></div>
+    <div id="dev-banner" class="banner" hidden>Practice mode: reports go to OpenStreetMap's test server.</div>
+  </header>
+
+  <main>
+    <section id="tab-map" class="tab active">
+      <div id="map" aria-label="Map"></div>
+      <div id="status" class="status" hidden></div>
+      <button id="area-btn" class="pill" hidden>Search this area</button>
+      <div id="legend" class="legend"></div>
+      <button id="locate-btn" class="fab small" aria-label="Show my location">◎</button>
+      <button id="add-btn" class="fab">＋ Add café</button>
+      <div id="placing" class="placing" hidden>
+        <div class="crosshair" aria-hidden="true"></div>
+        <div class="placing-bar">
+          <span>Move the map so the pin is on the café</span>
+          <button id="place-cancel" class="text-btn">Cancel</button>
+          <button id="place-ok" class="btn">It's here</button>
+        </div>
+      </div>
+    </section>
+    <section id="tab-list" class="tab"><div id="list" class="list"></div></section>
+    <section id="tab-saved" class="tab"><div id="saved" class="list"></div></section>
+    <aside id="sheet" class="sheet" hidden aria-live="polite"></aside>
+  </main>
+
+  <nav class="tabs" role="tablist">
+    <button data-tab="map" class="active" role="tab">🗺️<span>Map</span></button>
+    <button data-tab="list" role="tab">☰<span id="list-label">List</span></button>
+    <button data-tab="saved" role="tab">♥<span>Saved</span></button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="dialog"></dialog>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

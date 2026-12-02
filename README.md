@@ -56,6 +56,16 @@ To cover another country, add it to `scripts/regions.json`. (Every phone current
 
 The map pictures themselves still load online (and are cached as you browse). See "Ideas for later" for a fully offline map.
 
+## Website
+
+`web/` is a browser version of the app at **https://raghavian.github.io/cortado/app/**, published by the same workflow next to the data (so it always reads the same daily snapshot as the app). Plain HTML, CSS and JavaScript modules with Leaflet; no build step and no server of ours.
+
+- Same features: map, list, filters, offline search, details, reports and added cafés as OSM notes, "yours" pins, saved cafés, My reports and Restore.
+- Works offline after the first visit (service worker for the site, Cache Storage for the data). Bump `VERSION` in `web/sw.js` when site files change.
+- Saved cafés and reports are kept per browser (localStorage), separate from the phone app. Restore from note numbers moves them across.
+- `?osm=dev` sends reports to the OSM practice server, like the debug build.
+- Tests: `cd web && node --test test/*.test.js` (logic shared with the app, using the app's note fixtures). Locally: put `web/` as `app/` next to a downloaded `v1/` and serve the folder.
+
 ## Build
 
 Requires JDK 17+ and the Android SDK (`local.properties` → `sdk.dir=...`).
