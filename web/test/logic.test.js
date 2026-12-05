@@ -18,8 +18,9 @@ test("tags become family features", () => {
   assert.equal(L.status(real(2, "x", 0, 0, { ramp: "no" }), "PRAM_ACCESS"), L.Status.UNKNOWN); // no ramp ≠ no access
   assert.equal(L.status(real(3, "x", 0, 0, { "entrance:step_count": "0" }), "PRAM_ACCESS"), L.Status.YES);
   assert.equal(L.babyScore(p), 2);
-  assert.ok(L.isBabyFriendly(p));
-  assert.ok(L.isBabyFriendly(real(4, "x", 0, 0, { stroller: "yes" })));
+  assert.ok(!L.isBabyFriendly(p)); // changing table + highchair, but no breastfeeding info
+  assert.ok(!L.isBabyFriendly(real(4, "x", 0, 0, { stroller: "yes", highchair: "yes", kids_area: "yes" })));
+  assert.ok(L.isBabyFriendly(real(5, "x", 0, 0, { changing_table: "yes", baby_feeding: "yes" })));
 });
 
 test("filters; pram access accepts limited", () => {

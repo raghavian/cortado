@@ -37,9 +37,9 @@ data class Place(
     /** Number of confirmed baby-specific features. */
     val babyScore: Int get() = Feature.entries.count { it.babySpecific && status(it) == Status.YES }
 
-    /** Baby friendly = at least one confirmed baby-specific amenity, or an explicit stroller=yes. */
+    /** Baby friendly (green) = confirmed changing table and breastfeeding friendly. Highchairs, play corner etc. are extras. */
     val isBabyFriendly: Boolean
-        get() = babyScore > 0 || tags["stroller"] == "yes"
+        get() = status(Feature.CHANGING_TABLE) == Status.YES && status(Feature.BABY_FEEDING) == Status.YES
 
     val address: String?
         get() {

@@ -50,9 +50,13 @@ class DataTest {
 
     @Test fun babyFriendlyFilter() {
         val plain = place("wheelchair" to "yes")
-        val baby = place("highchair" to "yes")
+        val baby = place("changing_table" to "yes", "baby_feeding" to "yes")
         assertFalse(plain.isBabyFriendly)
         assertTrue(baby.isBabyFriendly)
+        // Extras alone, or only one of the two essentials, are not enough.
+        assertFalse(place("highchair" to "yes", "kids_area" to "yes", "stroller" to "yes").isBabyFriendly)
+        assertFalse(place("changing_table" to "yes", "highchair" to "yes").isBabyFriendly)
+        assertFalse(place("baby_feeding" to "yes").isBabyFriendly)
         assertTrue(Filters.matches(baby, setOf(Filters.BABY_FRIENDLY)))
         assertFalse(Filters.matches(plain, setOf(Filters.BABY_FRIENDLY)))
         assertTrue(Filters.matches(plain, emptySet()))

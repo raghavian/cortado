@@ -55,7 +55,8 @@ class AddPlaceTest {
         // Facility tags make the pending pin work with the filters.
         val p = Place("local/x", "Lille Kop", 55.68, 12.57, "cafe", mapOf("name" to "Lille Kop") + report.facilityTags())
         assertTrue(p.isPending)
-        assertTrue(Filters.matches(p, setOf(Feature.CHANGING_TABLE.name, Filters.BABY_FRIENDLY)))
+        assertTrue(Filters.matches(p, setOf(Feature.CHANGING_TABLE.name)))
+        assertFalse(Filters.matches(p, setOf(Filters.BABY_FRIENDLY))) // no breastfeeding info yet
     }
 
     @Test fun genericOrPreExistingNamesDoNotRemoveThePin() {

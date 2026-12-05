@@ -36,7 +36,7 @@ app/src/main/java/app/babylatte/
 | Play corner | `kids_area`, `kids_area:indoor`, `playground` |
 | Breastfeeding | `baby_feeding`, `breastfeeding` |
 | Accessible toilet | `toilets:wheelchair` |
-| "Baby friendly" | at least one of changing table / highchair / play corner / breastfeeding, or `stroller=yes` |
+| "Baby friendly" (green pin) | changing table **and** breastfeeding friendly both confirmed; highchairs, play corner etc. are extras |
 
 ## Data: offline by default, refreshed daily
 

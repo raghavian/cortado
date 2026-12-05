@@ -65,7 +65,8 @@ export function status(place, key) {
 }
 
 export const babyScore = (p) => FEATURES.filter((f) => f.baby && status(p, f.key) === Status.YES).length;
-export const isBabyFriendly = (p) => babyScore(p) > 0 || p.tags?.stroller === "yes";
+/** Baby friendly (green) = confirmed changing table and breastfeeding friendly. Highchairs, play corner etc. are extras. */
+export const isBabyFriendly = (p) => status(p, "CHANGING_TABLE") === Status.YES && status(p, "BABY_FEEDING") === Status.YES;
 export const isPending = (p) => p.id.startsWith(PENDING_PREFIX);
 export const myReportNoteUrl = (p) => p.tags?.[TAG_MY_REPORT] ?? null;
 export const isMine = (p) => isPending(p) || myReportNoteUrl(p) != null;
