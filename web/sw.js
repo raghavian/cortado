@@ -1,6 +1,6 @@
 // babylatte web: keeps the site itself available offline. Café data is cached by data.js.
 // Bump VERSION when the site's files change; the new version is used from the next visit.
-const VERSION = "babylatte-shell-2";
+const VERSION = "babylatte-shell-3";
 const SHELL = [
   "./", "index.html", "style.css", "manifest.webmanifest", "js/app.js", "js/data.js", "js/logic.js",
   "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css", "icons/icon-192.png", "icons/icon-512.png",
